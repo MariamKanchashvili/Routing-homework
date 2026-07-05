@@ -1,0 +1,66 @@
+// ცვლადები შიდა დიზაინისთვის
+$primary-color: #3498db;
+$dark-color: #2c3e50;
+$white: #ffffff;
+$bg-light: #f8f9fa;
+$transition: all 0.3s ease;
+
+.home-container {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: $bg-light;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+
+    // მისასალმებელი ბლოკი
+    .welcome-section {
+        margin-bottom: 40px;
+
+        h1 {
+            color: $dark-color;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+    }
+
+    // შიდა მენიუს სტილები
+    .sub-menu {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        background-color: darken($bg-light, 4%);
+        padding: 10px;
+        border-radius: 8px;
+
+        a {
+            color: $dark-color;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 6px;
+            transition: $transition;
+
+            // ჰოვერის ეფექტი
+            &:hover {
+                background-color: rgba($primary-color, 0.1);
+                color: $primary-color;
+            }
+
+            // აქტიური გვერდის სტილი (რომელსაც Angular-ის routerLinkActive სვამს)
+            &.active {
+                background-color: $primary-color;
+                color: $white;
+                box-shadow: 0 4px 10px rgba($primary-color, 0.3);
+            }
+        }
+    }
+}

@@ -1,0 +1,44 @@
+// ცვლადები ფუტერისთვის
+$footer-bg: #2c3e50;
+$footer-text: #ecf0f1;
+$footer-accent: #3498db;
+$transition-speed: 0.3s;
+
+.main-footer {
+    background-color: $footer-bg;
+    color: $footer-text;
+    padding: 20px 0;
+    font-size: 14px;
+    width: 100%;
+    margin-top: auto; // თუ flex-column გაქვს ბოდიზე, სულ ბოლოში ჩააგდებს
+
+    .footer-container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+
+        // რესპონსივი: პლანშეტებზე და კომპიუტერებზე გვერდიგვერდ გაიშალოს
+        @media (min-width: 768px) {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+
+    .footer-links {
+        a {
+            color: $footer-text;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color $transition-speed ease;
+
+            &:hover {
+                color: $footer-accent;
+            }
+        }
+    }
+}

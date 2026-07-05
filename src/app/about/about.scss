@@ -1,0 +1,151 @@
+// ცვლადები
+$primary-color: #3498db;
+$dark-color: #2c3e50;
+$text-color: #555;
+$bg-light: #f8f9fa;
+$white: #ffffff;
+$shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+$transition: all 0.3s ease;
+
+.about-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 60px 20px;
+  background-color: #fafbfc;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column; // მობილურებისთვის ვერტიკალურად
+  gap: 50px;
+  align-items: center;
+
+  // კომპიუტერებისთვის გვერდიგვერდ გაშლა
+  @media (min-width: 992px) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+// ტექსტური ნაწილის სტილები
+.about-content {
+  flex: 1;
+
+  .badge {
+    background-color: rgba($primary-color, 0.1);
+    color: $primary-color;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  h1 {
+    color: $dark-color;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 15px 0 20px 0;
+    line-height: 1.3;
+  }
+
+  .description {
+    color: $text-color;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+
+  .features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+
+    .feature-item {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+
+      .icon {
+        font-size: 24px;
+        background: $white;
+        padding: 10px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+      }
+
+      h4 {
+        color: $dark-color;
+        font-size: 16px;
+        margin-bottom: 4px;
+        font-weight: 600;
+      }
+
+      p {
+        color: lighten($text-color, 10%);
+        font-size: 14px;
+      }
+    }
+  }
+
+  .footer-note {
+    font-size: 13px;
+    color: #999;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+  }
+}
+
+// სურათის ბლოკის სტილები
+.about-image-wrapper {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+
+  .about-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: $shadow;
+  }
+
+  // პატარა საინფორმაციო ბარათი სურათზე ზემოდან
+  .image-overlay-card {
+    position: absolute;
+    bottom: -20px;
+    left: 20px;
+    background-color: $dark-color;
+    color: $white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    animation: float 3s ease-in-out infinite;
+
+    h5 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 12px;
+      color: #b3c1ce;
+      margin: 0;
+    }
+  }
+}
+
+// ანიმაცია სურათზე არსებული ბარათისთვის (ნარნარა მოძრაობა)
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}

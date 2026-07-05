@@ -1,0 +1,68 @@
+<div class="students-page">
+
+  <div class="search-section">
+    <label for="courseSearch">მოძებნე კურსის მიხედვით:</label>
+    <input 
+      type="text" 
+      id="courseSearch" 
+      [(ngModel)]="searchCourse" 
+      placeholder="მაგ: Angular, UI/UX..."
+    >
+
+    <div class="search-message">
+      @if (searchCourse.trim().length > 0) {
+        <p class="searching">🔍 მიმდინარეობს ძებნა...</p>
+      } @else {
+        <p class="waiting">💡 შეიყვანეთ კურსის დასახელება.</p>
+      }
+    </div>
+  </div>
+
+  <div class="controls-section">
+    <button class="btn-toggle" (click)="isVisible = !isVisible">
+      {{ isVisible ? 'დამალე სტუდენტები 👁️‍🗨️' : 'აჩვენე სტუდენტები 👁️' }}
+    </button>
+    <button class="btn-sort" (click)="toggleSort()">
+    Sort by Age 
+    @if (sortDirection === 'asc') {
+      ▲ (ზრდადობით)
+    } @else if (sortDirection === 'desc') {
+      ▼ (კლებადობით)
+    } @else {
+      ↕ (დაულაგებელი)
+    }
+  </button>
+  </div>
+
+  @if (isVisible) {
+    <div class="students-grid">
+      
+      @for (student of filteredStudents; track student.name) {
+        
+        <div class="student-card">
+          <img [src]="student.photo" [alt]="student.name" class="student-photo">
+          
+          <div class="student-info">
+            <h3>{{ student.name }} {{ student.lastName }}</h3>
+            <p><strong>ასაკი:</strong> {{ student.age }} წლის</p>
+            <p><strong>კურსი:</strong> <span class="badge-course">{{ student.course }}</span></p>
+            
+            <p><strong>სტატუსი:</strong> 
+              @if (student.isActive) {
+                <span class="status active">აქტიური</span>
+              } @else {
+                <span class="status inactive">არააქტიური</span>
+              }
+            </p>
+          </div>
+
+          <button class="btn-status" (click)="student.isActive = !student.isActive">
+            სტატუსის შეცვლა 🔄
+          </button>
+        </div>
+
+      }
+
+    </div>
+  }
+</div>
